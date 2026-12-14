@@ -1,6 +1,6 @@
 # 实机控制
 
-[返回首页](../README_CN.md) · [安装与编译](INSTALLATION_CN.md)
+[返回首页](../README.zh.md) · [安装与编译](INSTALLATION_CN.md)
 
 ### 连接前检查
 

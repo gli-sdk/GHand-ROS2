@@ -6,14 +6,13 @@ Public scene orchestration and physical hardware control.
 
 ```bash
 ros2 launch ghand_bringup start.launch.py backend:=preview
-ros2 launch ghand_bringup start.launch.py backend:=mock use_rviz:=false
 ros2 launch ghand_bringup start.launch.py backend:=gazebo
 ros2 launch ghand_bringup start.launch.py backend:=hardware planning:=false profile:=rs485_right device:=/dev/ttyUSB0
 ```
 
 | Argument | Default | Meaning |
 | --- | --- | --- |
-| `backend` | `gazebo` | `preview`, `mock`, `gazebo`, `hardware` |
+| `backend` | `gazebo` | `preview`, `gazebo`, `hardware` |
 | `product_name` | `ghand5` | `ghand5`, `ghandlite1` |
 | `hand` | `right` | `left`, `right`, `dual` |
 | `planning` | `true` | Enable MoveIt; preview requires true |
@@ -32,8 +31,6 @@ ros2 launch ghand_bringup start.launch.py backend:=hardware planning:=false prof
 Dual-hand hardware uses the per-hand connection arguments. Each dual launch uses one product.
 
 Preview starts kinematic state publication and planning, with execution disabled.
-Mock runs the trajectory controllers using ros2_control GenericSystem so a
-`FollowJointTrajectory` goal can be tested without a physical hand or Gazebo.
 MoveIt execution starts after the required hardware or simulation, controllers,
 and trajectory actions are ready.
 
@@ -52,8 +49,7 @@ Only Gazebo uses simulation time.
 - Both start the state publisher, controllers and optional RViz. Pass `planning:=true` to start MoveIt after activation.
 - The lower-level single-hand default profile remains `ethercat_default`;
   the public entry resolves its default profile by hand side.
-- `use_mock_hardware` and the old MoveIt `use_sim` argument have been removed.
-  These arguments are no longer supported. Choose an explicit scene.
+- Select a scene with the public `backend` argument in place of the old MoveIt `use_sim` argument.
 - `moveit.launch.py` and `dual_moveit.launch.py` now default to planning preview.
   Use the public hardware entry with `planning:=true` for hardware planning/execution.
 - Stop the current launch before starting another scene.
@@ -119,12 +115,6 @@ directory when migrating so obsolete installed configuration files cannot linger
 Runtime development checks use the built ROS workspace: start planning preview,
 then Gazebo for control/physics, and finally the selected hardware backend.
 Verify controller activation and feedback before sending physical motion commands.
-
-To compare Lite1 metadata with a selected SDK checkout:
-
-```bash
-python3 tests/check_lite1_sdk_config.py --sdk-dir /path/to/GHand-Cpp-SDK
-```
 
 ## SDK adapter architecture
 

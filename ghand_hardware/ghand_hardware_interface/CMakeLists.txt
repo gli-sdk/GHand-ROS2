@@ -11,7 +11,7 @@ find_package(ghand_sdk_vendor REQUIRED)
 get_filename_component(_sdk_prefix "${ghand_sdk_vendor_DIR}/../../.." ABSOLUTE)
 # Force the bundled installation even if an external SDK was previously cached.
 set(GHandSDK_DIR "${_sdk_prefix}/lib/cmake/GHandSDK")
-find_package(GHandSDK 3.1 REQUIRED CONFIG PATHS "${GHandSDK_DIR}" NO_DEFAULT_PATH)
+find_package(GHandSDK 3.1.1 REQUIRED CONFIG PATHS "${GHandSDK_DIR}" NO_DEFAULT_PATH)
 set(THIS_PACKAGE_INCLUDE_DEPENDS hardware_interface pluginlib rclcpp rclcpp_lifecycle)
 foreach(Dependency IN LISTS THIS_PACKAGE_INCLUDE_DEPENDS)
   find_package(${Dependency} REQUIRED)

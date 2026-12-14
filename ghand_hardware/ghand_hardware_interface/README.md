@@ -26,7 +26,7 @@ Use `build.sh --simulation` for preview/Gazebo without building or installing SD
 
 SDK upgrades replace the complete matching SDK artifact set in
 `ghand_sdk_vendor/sdk/`; rebuild the vendor package and hardware adapter afterward.
-The included artifact is Linux x86_64, SDK 3.1.0. Its binary, headers and JSON
+The included artifact is Linux x86_64, SDK 3.1.1. Its binary, headers and JSON
 must be updated together. See `ghand_sdk_vendor/SDK_MANIFEST.json` for hashes.
 
 ## Runtime

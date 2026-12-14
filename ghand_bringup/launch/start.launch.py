@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Public scene entry: planning preview, mock, Gazebo, or physical control."""
+"""Public scene entry for planning preview, Gazebo, and physical control."""
 from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
@@ -44,7 +44,7 @@ def launch_setup(context):
         return [scene, include("ghand_gazebo", "dual_hand_gazebo.launch.py" if hand == "dual"
                         else "ghand_gazebo.launch.py", arguments)]
 
-    packages = ("ghand_hardware_interface", "ghand_msgs", "ghand_controllers") if backend == "hardware" else ()
+    packages = ("ghand_hardware_interface", "ghand_msgs", "ghand_controllers")
     for package in packages:
         try:
             get_package_share_directory(package)
@@ -54,8 +54,7 @@ def launch_setup(context):
                 "build.sh and source install/setup.bash."
             ) from error
 
-    arguments = {**common, "planning": value("planning"),
-                 "mock": "true" if backend == "mock" else "false"}
+    arguments = {**common, "planning": value("planning"), "mock": "false"}
     if hand == "dual":
         for name in ("left_profile", "right_profile", "left_device", "right_device",
                      "left_ifname", "right_ifname"):
@@ -74,7 +73,7 @@ def generate_launch_description():
             path.parent.name for path in
             (Path(get_package_share_directory("ghand_bringup")) / "config").glob("*/controllers.yaml")
         )),
-        DeclareLaunchArgument("backend", default_value="gazebo", choices=["preview", "mock", "gazebo", "hardware"]),
+        DeclareLaunchArgument("backend", default_value="gazebo", choices=["preview", "gazebo", "hardware"]),
         DeclareLaunchArgument("hand", default_value="right", choices=["left", "right", "dual"]),
         DeclareLaunchArgument("planning", default_value="true", choices=["true", "false"]),
         DeclareLaunchArgument("use_rviz", default_value="true", choices=["true", "false"]),

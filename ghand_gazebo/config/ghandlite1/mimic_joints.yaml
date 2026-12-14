@@ -1,1 +1,6 @@
-{}
+# Passive joint: [driver, multiplier, offset]
+THUMB_MCP: [THUMB_TMC_FE, 1.001247, 0.0]
+FF_IP: [FF_MCP, 0.648, 0.0]
+MF_IP: [MF_MCP, 0.648, 0.0]
+RF_IP: [RF_MCP, 0.648, 0.0]
+LF_IP: [LF_MCP, 0.626, 0.0]

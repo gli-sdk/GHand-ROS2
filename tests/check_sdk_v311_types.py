@@ -1,4 +1,4 @@
-"""Compile a contract comparison against a supplied GHand-Cpp-SDK V3.1.0 checkout."""
+"""Compile a contract comparison against a supplied GHand-Cpp-SDK V3.1.1 checkout."""
 
 import argparse
 from pathlib import Path
@@ -19,7 +19,7 @@ def check(sdk):
         '#include "ghand_hardware_interface/communication/sdk_types.hpp"',
         '#include <algorithm>', '#include <cassert>', '#include <cstddef>',
         '#include <type_traits>',
-        'static_assert(GHAND_VERSION_MAJOR == 3 && GHAND_VERSION_MINOR == 1 && GHAND_VERSION_PATCH == 0);',
+        'static_assert(GHAND_VERSION_MAJOR == 3 && GHAND_VERSION_MINOR == 1 && GHAND_VERSION_PATCH == 1);',
     ]
     for kind, body in re.findall(r'enum class (\w+)\s*:\s*\w+\s*\{(.*?)\};', local, re.S):
         body = re.sub(r'//[^\n]*', '', body)
@@ -67,7 +67,7 @@ def check(sdk):
             '-o', str(binary),
         ], check=True)
         subprocess.run([str(binary)], check=True)
-    print('PASS: SDK V3.1.0 data layouts, enum values, joint defaults, and all hand error flags')
+    print('PASS: SDK V3.1.1 data layouts, enum values, joint defaults, and all hand error flags')
 
 
 if __name__ == '__main__':

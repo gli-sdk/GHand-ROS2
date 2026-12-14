@@ -16,12 +16,11 @@ ros2 launch ghand_bringup start.launch.py backend:=preview hand:=dual product_na
 ## 规划与执行
 
 ```bash
-ros2 launch ghand_bringup start.launch.py backend:=mock planning:=true
 ros2 launch ghand_bringup start.launch.py backend:=gazebo planning:=true
 ros2 launch ghand_bringup start.launch.py backend:=hardware planning:=true profile:=rs485_right device:=/dev/ttyUSB0
 ```
 
-Mock 可验证轨迹控制，Gazebo 仿真运动和接触，实机后端在设备上执行。它们使用对应后端提供的关节反馈和轨迹 Action；预览只做运动学规划，不模拟动力学。
+Gazebo 仿真运动和接触，实机后端在设备上执行。它们使用对应后端提供的关节反馈和轨迹 Action；预览只做运动学规划，不模拟动力学。
 
 ## 底层入口
 

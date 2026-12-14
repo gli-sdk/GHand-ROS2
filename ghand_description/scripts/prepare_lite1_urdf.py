@@ -23,8 +23,11 @@ def main():
     robot.set("name", f"ghandlite1-{args.side}")
     for mesh in robot.findall(".//mesh"):
         filename = mesh.get("filename", "")
-        mesh.set("filename", filename.replace("ghand_lite1_system/meshes/",
-                 "package://ghand_description/meshes/ghandlite1/"))
+        for prefix in ("ghand_lite1_system/meshes/", "../meshes/"):
+            if filename.startswith(prefix):
+                mesh.set("filename", "package://ghand_description/meshes/ghandlite1/"
+                         + filename[len(prefix):])
+                break
     for name, bounds in config["joint_limits_deg"].items():
         limit = robot.find(f"joint[@name='{name}']/limit")
         if limit is None:

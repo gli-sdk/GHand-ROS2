@@ -22,10 +22,10 @@ active_joints:
 joint_limits_deg:
   THUMB_TMC_FE:
     min: 0.0
-    max: 50.0
+    max: 55.0
   THUMB_TMC_AA:
-    min: 30.0
-    max: 60.0
+    min: 10.0
+    max: 100.0
   FF_MCP:
     min: 0.0
     max: 100.0
@@ -41,7 +41,7 @@ joint_limits_deg:
 initial_positions:
   THUMB_MCP: 0.0
   THUMB_TMC_FE: 0.0
-  THUMB_TMC_AA: 0.5235987755982988
+  THUMB_TMC_AA: 0.17453292519943295
   FF_IP: 0.0
   FF_MCP: 0.0
   MF_IP: 0.0

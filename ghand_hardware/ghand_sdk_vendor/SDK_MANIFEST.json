@@ -1,10 +1,10 @@
 {
-  "version": "3.1.0",
+  "version": "3.1.1",
   "platform": "linux-x86_64",
-  "source_commit": "c34d9131ddeb465fb9bebac75416d2b6c1b7c40b",
+  "source_commit": "901152490121931816b58469078c7dc3f960c687",
   "files": {
     "CHANGELOG.md": {
-      "sha256": "5ddd5683bd33e1572830efa254d6f375224da05d3a493843c86a91ee4b811edc"
+      "sha256": "83e2e821e6a7291d301d7a807181df9156aa83078dc5196e9e36b78e1afd6530"
     },
     "LICENSE": {
       "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
@@ -28,22 +28,22 @@
       "sha256": "d64d1b4d948aa7751cfb613c02dc246aab7b358d760053e6580f01affe946906"
     },
     "README.md": {
-      "sha256": "86a684bd784d9224811a9a14e9704af7ceace3419d925cbaed1d4416440e1703"
+      "sha256": "21d3853cf860ea9cc4850cada629fb288abac5749ddea3f8861c4fd09278af74"
     },
     "README.zh.md": {
-      "sha256": "9281244c74da09987cca528b6b63fe874ee572bd8a92ef12450c677750068f91"
+      "sha256": "ad02073565b934178b66f7baf770e628e067ad45b83ed92672a7a5255bb3c796"
     },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "c2c9aecd3c229b3380a2c840acd1245da4241e40f18a74dbd23ad5d41a3306b0"
+      "sha256": "9aa3de978757bcecd0f1f0fba916af6bbdc09d92da8903b841ce42eea067e383"
     },
     "deps/SOEM_BUILD_INFO.md": {
-      "sha256": "6f1128e6d8b4813cd6bd333f91d777674e375cd36b537f911c16f88ee565ae6a"
+      "sha256": "29e42859edbf3980fe88551db78ffebc2386b9b21d47918c00a2850d95620cdb"
     },
     "include/ghand/export.h": {
       "sha256": "d5cf57c2aedde22053dcc0af80ebbf7aa3f6abc06ac640a48dba2a11b72ec5d9"
     },
     "include/ghand/ghand.h": {
-      "sha256": "055e57a6da18d1ab64b686fd357f8293e4522a52c24d12558dd5627713fee7d7"
+      "sha256": "815e40ce7d744e7cc6ff3691d8fae64a6b4953bad39c90bd4222c1938f6ae783"
     },
     "include/ghand/logging.h": {
       "sha256": "a906f1370de3318c154b7059538a2b12feca903a02f27980561ce19e4103b258"
@@ -55,25 +55,25 @@
       "sha256": "903e94d9d82b3653d3eed32e0b555d20ade331409db7f1b75d5644994908e622"
     },
     "include/ghand/types/enums.h": {
-      "sha256": "f3cd291986d90b6e4a0a2867803a3925ceb29311b28346f1fe81286dbed8fe42"
+      "sha256": "66f33da2ba2c5c2edfddf16f64260da41ce7a04846320bf6d5f103b3b667a4b6"
     },
     "include/ghand/types/errors.h": {
-      "sha256": "7c22c4ac234e44477c01e04f395cceb28ee96df3a68902cc75cc485a56d5033c"
+      "sha256": "0b5e2ce76f0ed623cc97e25cef192fc2eca7a9e2dec43ff147ef0050f2e763c8"
     },
     "include/ghand/types.h": {
       "sha256": "4d662765f227a12e4493975c798fce9990e0257c7f0a866791fa1bd17e5f4626"
     },
     "include/ghand/version.h": {
-      "sha256": "6b77b46d1a8d1a3a8f117301b31bd57bae5bd567f0ec0dcee66b9e6305526bfe"
+      "sha256": "472efd70686dbd4d5ae85ddf7cc9408f5684170a6d1894d9367d7289274e3ca9"
     },
     "lib/cmake/GHandSDK/GHandSDKConfig.cmake": {
       "sha256": "2164a8ca82b37d77bb41f3a16a4bc71fb2abcd71bf69501850680cef5c4b32ea"
     },
     "lib/cmake/GHandSDK/GHandSDKConfigVersion.cmake": {
-      "sha256": "8c2db3a8e3c43a510e4616fc6727f8a66a7f340d971040bde5ef6e7c72902a50"
+      "sha256": "61f71a974304860a4834570414b160627856ffe3c47b450bbc5700e9f464b2bb"
     },
     "lib/cmake/GHandSDK/GHandSDKTargets-release.cmake": {
-      "sha256": "6b20da1ffd8e9ce1c19131618284f033191877ba926f4c531cfe2f48e3e7309f"
+      "sha256": "a5870ddf141f00f6c11ee95f435154469735f2c2aa1c08c7132fb2f573e81901"
     },
     "lib/cmake/GHandSDK/GHandSDKTargets.cmake": {
       "sha256": "25432a32cb854940997ad9234177f3c2879338cbf8d8cc8b5c930ec650e4ef96"
@@ -82,16 +82,16 @@
       "symlink": "libghand.so.3"
     },
     "lib/libghand.so.3": {
-      "symlink": "libghand.so.3.1.0"
+      "symlink": "libghand.so.3.1.1"
     },
-    "lib/libghand.so.3.1.0": {
-      "sha256": "2b7425695aacf0f5a0361527bf742de36a94e8f3d710b5f90b06410a645b9839"
+    "lib/libghand.so.3.1.1": {
+      "sha256": "63d0b4f269463c9ff13de46431a246dd7b117826930d8ee217ab8aa5a36e511f"
     },
     "share/ghand-sdk/config/ghand5.json": {
       "sha256": "7baf93dec3a1428d9f01f7cb6fc847cf17e1972e85a25ff0c78198a2ef214896"
     },
     "share/ghand-sdk/config/ghandlite1.json": {
-      "sha256": "d00fcc024ddba5d1d76e0c903c93d8c0d61ae98a752463c56e56e6b91af2c367"
+      "sha256": "82a092146eb9bdf05c1cf3213f8032e19fe23cbca206bb39cb91b5a0aed7419c"
     }
   }
 }
