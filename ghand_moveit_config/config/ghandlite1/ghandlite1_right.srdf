@@ -31,19 +31,19 @@
   </group>
   <group_state name="open" group="hand">
     <joint name="THUMB_TMC_FE" value="0.0" />
-    <joint name="THUMB_TMC_AA" value="0.5235987755982988" />
+    <joint name="THUMB_TMC_AA" value="0.17453292519943295" />
     <joint name="FF_MCP" value="0.0" />
     <joint name="MF_MCP" value="0.0" />
     <joint name="RF_MCP" value="0.0" />
     <joint name="LF_MCP" value="0.0" />
   </group_state>
   <group_state name="fist" group="hand">
-    <joint name="THUMB_TMC_FE" value="0.8" />
-    <joint name="THUMB_TMC_AA" value="0.9" />
-    <joint name="FF_MCP" value="1.5" />
-    <joint name="MF_MCP" value="1.5" />
-    <joint name="RF_MCP" value="1.5" />
-    <joint name="LF_MCP" value="1.5" />
+    <joint name="THUMB_TMC_FE" value="0.6" />
+    <joint name="THUMB_TMC_AA" value="1.1" />
+    <joint name="FF_MCP" value="1.0" />
+    <joint name="MF_MCP" value="1.0" />
+    <joint name="RF_MCP" value="1.0" />
+    <joint name="LF_MCP" value="1.0" />
   </group_state>
   <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="base_link" />
   <disable_collisions link1="base_link" link2="THUMB_TMC_AA_link" reason="Adjacent" />

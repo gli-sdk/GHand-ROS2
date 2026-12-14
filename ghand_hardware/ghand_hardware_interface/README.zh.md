@@ -15,7 +15,7 @@ source install/setup.bash
 
 适配器使用已安装的 `ghand_sdk_vendor`，链接 `GHand::ghand`（`libghand.so`），不编译 SDK 源码。关节与主动关节的校验表来自随附的产品 JSON，库和配置路径由 SDK 包提供。仅使用预览或 Gazebo 时可运行 `build.sh --simulation`，无需构建或安装 SDK。
 
-随附产物为 Linux x86_64 的 SDK 3.1.0。升级时整体替换 `ghand_sdk_vendor/sdk/` 中配套的二进制、头文件和配置，并重建 SDK 包及适配器。哈希见 [SDK 清单](../ghand_sdk_vendor/SDK_MANIFEST.json)。
+随附产物为 Linux x86_64 的 SDK 3.1.1。升级时整体替换 `ghand_sdk_vendor/sdk/` 中配套的二进制、头文件和配置，并重建 SDK 包及适配器。哈希见 [SDK 清单](../ghand_sdk_vendor/SDK_MANIFEST.json)。
 
 ## 运行
 

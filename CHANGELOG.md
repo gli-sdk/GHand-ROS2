@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Add `ghand_bringup start.launch.py` for planning preview, Gazebo and hardware scenes.
-- Remove the mock hardware plugin branch and its launch parameters; old arguments fail explicitly.
+- Update the public launch examples to use preview, Gazebo or physical hardware.
 - Make MoveIt entries planning-only by default, with fixed kinematic start states and execution disabled.
 - Reuse physical bringup for hardware planning; make Gazebo planning optional.
 - Reorganize English/Chinese quick starts and extract installation and hardware guides.

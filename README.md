@@ -11,7 +11,13 @@ Choose **MoveIt planning preview, Gazebo physics simulation, or physical hardwar
 ## Environment and products
 
 Ubuntu 22.04, ROS 2 Humble, C++17 and Python 3.10. Physics simulation uses Gazebo Fortress.
-Follow the [installation guide](docs/INSTALLATION_EN.md) to clone the source and separate model assets, install dependencies and build.
+After installing ROS 2 Humble, follow the [installation guide](docs/INSTALLATION_EN.md) to clone GHand-ROS2 and its model assets and install the dependencies. For the first build, run these commands from the workspace root. The build script also builds `ghand_description`.
+
+```bash
+source /opt/ros/humble/setup.bash
+./src/ghand-ros2/build.sh
+source install/setup.bash
+```
 
 | Product | `product_name` | Feedback / active joints | Control capabilities |
 | --- | --- | --- | --- |
@@ -140,7 +146,18 @@ See the [interface reference](docs/ROS2_INTERFACE_REFERENCE.md) for direct posit
 - [Official documentation](https://fcnzogxju7xr.feishu.cn/docx/AhZ6ds2iCoguaAxIzBxciYHinNo) · [GLI SDK](https://github.com/gli-sdk)
 
 Launch output uses standard ROS logging. Complete logs are saved in the directory printed by launch.
-Rebuild and source the workspace after updates. Runtime development uses Gazebo or hardware; the mock backend has been removed.
+Rebuild and source the workspace after updates. Use Gazebo to test trajectory execution in simulation.
+
+### Rebuild the robot description after updating model assets
+
+If you have already built the workspace and updated `src/ghand_assets`, run these commands from the workspace root to rebuild just `ghand_description` and regenerate the URDFs:
+
+```bash
+source /opt/ros/humble/setup.bash
+colcon build --packages-select ghand_description --symlink-install --cmake-force-configure
+source install/setup.bash
+ros2 pkg prefix --share ghand_description
+```
 
 Report issues in this repository or contact support@glitech.com. License: [Apache 2.0](LICENSE).
 

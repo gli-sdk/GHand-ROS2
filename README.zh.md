@@ -11,7 +11,13 @@ GHand 五指灵巧手的 ROS 2 Humble 控制栈，支持 GHand5、Lite1、单手
 ## 环境与产品
 
 Ubuntu 22.04、ROS 2 Humble、C++17、Python 3.10；物理仿真使用 Gazebo Fortress。
-先按[安装指南](docs/INSTALLATION_CN.md)克隆源码和独立模型资产、安装依赖并编译。
+安装 ROS 2 Humble 后，按[安装指南](docs/INSTALLATION_CN.md)克隆 GHand-ROS2 和模型资产，并安装依赖。首次使用时，在工作空间根目录执行以下命令。构建脚本会一并构建 `ghand_description`。
+
+```bash
+source /opt/ros/humble/setup.bash
+./src/ghand-ros2/build.sh
+source install/setup.bash
+```
 
 | 产品 | `product_name` | 反馈 / 主动关节数 | 控制能力 |
 | --- | --- | --- | --- |
@@ -140,7 +146,18 @@ Gazebo 和实机默认共用轨迹接口；关节位置和轨迹使用弧度。
 - [官方文档](https://fcnzogxju7xr.feishu.cn/docx/AhZ6ds2iCoguaAxIzBxciYHinNo) · [GLI SDK](https://github.com/gli-sdk)
 
 启动输出使用 ROS 原生日志，完整日志保存在 launch 提示的目录中。
-更新后重新编译并 source 工作空间。可用 `backend:=mock` 在不连接实机、不启动 Gazebo 的情况下验证轨迹控制器；物理仿真和实机验证分别使用 `gazebo` 和 `hardware` 后端。
+更新后重新编译并 source 工作空间。使用 Gazebo 在仿真中验证轨迹执行。
+
+### 更新模型资产后重新构建描述包
+
+如果工作空间已经构建过，更新 `src/ghand_assets` 后，在工作空间根目录执行以下命令，单独构建 `ghand_description` 并重新生成 URDF。
+
+```bash
+source /opt/ros/humble/setup.bash
+colcon build --packages-select ghand_description --symlink-install --cmake-force-configure
+source install/setup.bash
+ros2 pkg prefix --share ghand_description
+```
 
 问题请提交仓库 Issue，或联系 support@glitech.com。许可证：[Apache 2.0](LICENSE)。
 

@@ -7,13 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-08
+
 ### Changed
-- Moved the Windows Qt runtime distribution to `dist/windows/` and removed the redundant `deps/qt/` bundle. GUI builds use a local Qt development installation; release runtime dependencies are deployed with windeployqt.
+- Rebuilt the bundled Linux x86_64 SOEM static library from official v2.0.1 to match the shared SOEM headers and Windows library.
+- Unified internal `IComm` command methods on `SdkError` so classified failures (timeout, protocol error, config error, device rejection) propagate to callers instead of being flattened to a generic transport/rejection error. Public API signatures and ABI are unchanged.
+- Changed the default product in `Master::Create()` from `ProductType::AUTO` to `ProductType::GHand5`.
+- Updated GHandLite1 thumb joint limits. The `THUMB_TMC_FE` upper limit increased from 50° to 55°, and the `THUMB_TMC_AA` range changed from 30–60° to 10–100°.
+
+### Fixed
+- Join EtherCAT worker threads on stop and close the SOEM context on every disconnect/failure path, eliminating per-cycle handle and thread accumulation.
+- Gate feedback callbacks on runtime state consistently across EtherCAT/CANFD/RS485; unknown state now fails open so healthy feedback is not suppressed.
+- Treat missing or invalid ZQWL adapter configuration ACKs as explicit timeout/protocol errors instead of reporting silent success.
+- Reject concurrent EtherCAT firmware upgrades with a distinct `UPDATE_IN_PROGRESS` error and scope FoE progress callbacks/packet state to each instance.
+- Return `FirmwareUpdateError::NO_UPGRADE_RESULT` when an EtherCAT firmware result query succeeds and the device reports result code 4.
 
 ## [3.1.0] - 2026-10-30
 
 ### Added
-- Bundled the Release-only Qt 6.9.1 Windows x64/MSVC 2022 runtime subset under `deps/qt/`: Core/Gui/Widgets DLLs, window/offscreen/style plugins and upstream license texts. Building the GUI examples uses a local Qt installation; CMake deploys the found runtime DLLs and plugins automatically.
 - Added MIT and CUSTOM tutorials (`13_mit_control.cc`, `14_custom_control.cc`) covering compliant grasping, tactile contact detection, per-finger mode consistency, feedback and explicit drive disabling.
 - Added the optional Qt 6 tactile display and tutorial (`15_tactile_display.cc`), with Python-aligned hand images, left/right hand detection, five finger maps, force markers, Fz bars, point tooltips, tactile switching and zeroing.
 - Added 60-second timestamped XYZ force history with 50 Hz callback coalescing, missing-data gaps, stale-subscription rejection and embedded Qt image resources. GUI targets use C++17; the core SDK remains C++11.
@@ -24,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added hardware-free shared-bus regression coverage for independent commands and feedback, ID changes, offline-hand isolation, slow-callback keepalive, and reconnect invalidation.
 
 ### Changed
+- Moved the Windows Qt runtime distribution to `dist/windows/` and removed the redundant `deps/qt/` bundle. GUI builds use a local Qt development installation; release runtime dependencies are deployed with windeployqt.
 - Standardized tutorial filenames as `01_basic_connection.cc` through `11_connect_hands.cc`; executable targets keep unnumbered names. Renamed the clap demo to `clap_pose`.
 - Clarified `JointCommand` units, defaults and mode-dependent fields in `02_move_joints.cc`, with explicit position mode and command failure messages.
 - **BREAKING ABI (relative to 2.x):** Set the SDK version to 3.1.0 and SOVERSION to 3. Applications must rebuild against matching headers and libraries. Existing library base names, CMake package/target names and `SameMajorVersion` package compatibility are retained.
